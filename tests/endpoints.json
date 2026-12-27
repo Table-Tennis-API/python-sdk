@@ -1,0 +1,23 @@
+[
+  {"method": "GET", "path": "/v1/matches", "params": ["age_group", "country", "cursor", "date", "discipline", "from", "has_points", "league", "page", "per_page", "round", "season", "sort", "status", "tier", "to", "updated_since"], "plan": "Free"},
+  {"method": "GET", "path": "/v1/matches/{id}", "params": ["id"], "plan": "Free"},
+  {"method": "GET", "path": "/v1/matches/{id}/points", "params": ["id"], "plan": "Free"},
+  {"method": "GET", "path": "/v1/matches/{id}/statistics", "params": ["game", "id"], "plan": "Live or Archive"},
+  {"method": "GET", "path": "/v1/results/yesterday", "params": ["cursor", "discipline", "league", "page", "per_page"], "plan": "Free"},
+  {"method": "GET", "path": "/v1/live", "params": ["discipline", "league"], "plan": "Live"},
+  {"method": "GET", "path": "/v1/events", "params": ["country", "cursor", "from", "league", "page", "per_page", "q", "season", "tier", "to"], "plan": "Free"},
+  {"method": "GET", "path": "/v1/events/{id}", "params": ["id"], "plan": "Free"},
+  {"method": "GET", "path": "/v1/events/{id}/matches", "params": ["age_group", "cursor", "discipline", "has_points", "id", "page", "para_class", "per_page", "round", "status", "updated_since"], "plan": "Free"},
+  {"method": "GET", "path": "/v1/events/{id}/draw", "params": ["age_group", "discipline", "id", "para_class", "player_id"], "plan": "Live or Archive"},
+  {"method": "GET", "path": "/v1/events/{id}/standings", "params": ["id", "team_id"], "plan": "Live or Archive"},
+  {"method": "GET", "path": "/v1/players", "params": ["country", "cursor", "page", "per_page", "q"], "plan": "Free"},
+  {"method": "GET", "path": "/v1/players/{id}", "params": ["id"], "plan": "Free"},
+  {"method": "GET", "path": "/v1/players/{id}/matches", "params": ["cursor", "discipline", "event_id", "from", "has_points", "id", "league", "opponent_country", "opponent_id", "page", "per_page", "round", "season", "status", "tier", "to"], "plan": "Live or Archive"},
+  {"method": "GET", "path": "/v1/players/{id}/stats", "params": ["discipline", "from", "id", "last_n", "league", "opponent_id", "tier", "to"], "plan": "Live or Archive"},
+  {"method": "GET", "path": "/v1/players/{id}/rankings", "params": ["cursor", "discipline", "doubles", "from", "id", "list", "page", "per_page", "to"], "plan": "Live or Archive"},
+  {"method": "GET", "path": "/v1/h2h/{a}/{b}", "params": ["a", "b", "cursor", "page", "per_page"], "plan": "Live or Archive"},
+  {"method": "GET", "path": "/v1/rankings", "params": ["country", "date", "discipline", "doubles", "list", "para_class", "week"], "plan": "Free"},
+  {"method": "GET", "path": "/v1/coverage", "params": ["discipline", "event_id", "from", "league", "season", "to"], "plan": "Free"},
+  {"method": "GET", "path": "/v1/changes", "params": ["cursor", "event_id", "league", "per_page", "since", "type"], "plan": "Live or Archive"},
+  {"method": "GET", "path": "/v1/usage", "params": [], "plan": "Free"}
+]

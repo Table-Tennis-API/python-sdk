@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tabletennisapi"
+dynamic = ["version"]
+description = "Official Python client for the Table Tennis API: table tennis results, game scores, live scores, points, draws, world rankings, players and head to head."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Table Tennis API" }]
+keywords = [
+    "table tennis", "table tennis api", "table tennis data", "table tennis scores", "ping pong", "live scores",
+    "table tennis results", "table tennis statistics", "world rankings", "setka cup", "tt cup", "tt elite series",
+    "czech liga pro", "t.league", "bundesliga", "head to head", "point by point", "sports data", "sports api", "sdk",
+    "asyncio",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Framework :: AsyncIO",
+    "Topic :: Games/Entertainment",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = ["httpx>=0.26,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-asyncio>=0.21", "mypy>=1.8"]
+
+[project.urls]
+Homepage = "https://tabletennisapi.com"
+Documentation = "https://tabletennisapi.com/documentation"
+Source = "https://github.com/Table-Tennis-API/python-sdk"
+Issues = "https://github.com/Table-Tennis-API/python-sdk/issues"
+Changelog = "https://github.com/Table-Tennis-API/python-sdk/blob/main/CHANGELOG.md"
+Support = "https://tabletennisapi.com/support"
+
+[tool.hatch.version]
+path = "src/tabletennisapi/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tabletennisapi"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/tabletennisapi", "tests", "examples", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+strict = true
+files = ["src/tabletennisapi"]
