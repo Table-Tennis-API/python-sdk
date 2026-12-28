@@ -170,11 +170,16 @@ for row in tt.events.standings(season["id"]):
 ### Keep a copy current
 
 ```python
-changes = tt.database.changes("2026-12-24T09:00:00Z", type="match")
-for c in changes.items():
-    print(c["changed_at"], c["action"], c["id"])
-since = changes.meta["next_since"]                              # pass it next time
+from datetime import datetime, timedelta, timezone
+
+an_hour_ago = datetime.now(timezone.utc) - timedelta(hours=1)
+for page in tt.database.changes(an_hour_ago, type="match").pages():
+    for c in page:
+        print(c["changed_at"], c["action"], c["id"])
+since = page.meta["next_since"]                                 # ask again from here
 ```
+
+Each page says how far it goes, so the time to ask from next is the one on the last page.
 
 ### Results into pandas
 
