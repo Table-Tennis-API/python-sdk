@@ -49,7 +49,7 @@ How much a match holds differs from league to league. `tt.database.coverage()` c
 ## Install
 
 ```bash
-pip install git+https://github.com/Table-Tennis-API/python-sdk
+pip install tabletennisapi
 ```
 
 Python 3.9 or newer. The only dependency is [httpx](https://www.python-httpx.org).
